@@ -1,0 +1,114 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 会社の一覧
+  en: Companies
+description:
+  ja: |-
+    台湾の公開会社の一覧です。1 行が 1 社です。最新の一覧だけで、上場をやめた会社は載っていません。
+
+    - 代表者などの個人の名前、電話番号、住所は収録していません
+  en: |-
+    Public companies in Taiwan. One row is one company. Only the latest list is kept, so companies that have been delisted are not included.
+
+    - Names of individuals such as chairpersons, phone numbers and addresses are not included
+primary_key: [company_code]
+sources: [twse-companies, tpex-companies, emerging-companies, unlisted-companies, twse-revenue, tpex-revenue, emerging-revenue, unlisted-revenue]
+columns:
+  - name: company_code
+    title:
+      ja: 会社コード
+      en: Company code
+    description:
+      ja: 証券コード。台積電（TSMC）は 2330
+      en: Stock code. TSMC is 2330
+  - name: name
+    title:
+      ja: 会社名
+      en: Company name
+    description:
+      ja: 中国語の正式な名前
+      en: Full name in Chinese
+    dimension: categorical
+  - name: short_name
+    title:
+      ja: 略称
+      en: Short name
+    description:
+      ja: 中国語。monthly_revenues の company_name と同じ種類の名前
+      en: In Chinese, as in company_name in monthly_revenues
+    dimension: categorical
+  - name: short_name_en
+    title:
+      ja: 英語の略称
+      en: English short name
+    description:
+      ja: TSMC など
+      en: Such as TSMC
+    dimension: categorical
+  - name: market
+    title:
+      ja: 市場
+      en: Market
+    description:
+      ja: twse は証券取引所の上場、tpex は店頭市場の上場、emerging は興櫃（店頭の新興企業向け）、unlisted は株式を公開している未上場の会社
+      en: twse (Taiwan Stock Exchange), tpex (Taipei Exchange), emerging (Emerging Stock Board) or unlisted (public companies not traded on any of them)
+    dimension: categorical
+  - name: industry
+    title:
+      ja: 業種
+      en: Industry
+    description:
+      ja: 中国語。月次売上の最新のファイルの業種。売上の届け出が無い会社は空
+      en: In Chinese, from the latest monthly revenue file. Empty for companies with no revenue report
+    dimension: categorical
+  - name: unified_business_number
+    title:
+      ja: 統一番号
+      en: Unified Business Number
+    description:
+      ja: 台湾の法人番号にあたる 8 桁の番号（統一編號）
+      en: 8-digit company registration number in Taiwan (統一編號)
+  - name: country_of_registration
+    title:
+      ja: 登記した国
+      en: Country of registration
+    description:
+      ja: ISO 3166-1 の 2 文字コード。KY（ケイマン諸島）など外国で登記した会社もあります
+      en: ISO 3166-1 two-letter code. Some companies are registered abroad, such as KY (Cayman Islands)
+    dimension: categorical
+  - name: established_date
+    title:
+      ja: 設立日
+      en: Date established
+  - name: listed_date
+    title:
+      ja: 上場日
+      en: Listing date
+    description:
+      ja: その市場で取引を始めた日。unlisted は株式を公開した日
+      en: Date trading started on the market. For unlisted companies, the date they went public
+  - name: capital_twd
+    title:
+      ja: 払込資本金
+      en: Paid-in capital
+    description:
+      ja: 台湾ドル
+      en: New Taiwan dollars
+  - name: website
+    title:
+      ja: ウェブサイト
+      en: Website
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: 元のファイルを掲載しているページ
+      en: Page that lists the source file
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files

@@ -1,0 +1,74 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: tw_filings
+title:
+  ja: 台湾企業の開示データ
+  en: Taiwan company filings
+description:
+  ja: |-
+    台湾の上場会社などが毎月公表する売上高と、会社の一覧です。証券取引所と店頭市場の上場会社、興櫃（新興企業向けの市場）の会社、株式を公開している未上場の会社を収録しています。月次売上は 2026 年 11 月分から毎月追加します。
+
+    出典：金融監督管理委員會證券期貨局「上市公司每月營業收入彙總表」「上櫃公司每月營業收入彙總表」「興櫃公司每月營業收入彙總表」「公開發行公司每月營業收入彙總表」と、4 つの市場の公司基本資料（2026 年）。此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。政府資料開放授權條款：https://data.gov.tw/license 。列の名前を変え、千元単位の金額を元単位に、民国暦の日付を西暦に変換しています。台湾の政府や取引所がこのデータセットを支援・承認しているものではありません。
+  en: |-
+    Monthly revenue reported by listed and other public companies in Taiwan, and a list of the companies. It covers companies listed on the Taiwan Stock Exchange and the Taipei Exchange, companies on the Emerging Stock Board, and public companies that are not listed. Monthly revenue is added every month from November 2026.
+
+    Source: Securities and Futures Bureau, Financial Supervisory Commission, Taiwan (金融監督管理委員會證券期貨局), monthly revenue summaries and basic company information for the four markets, 2026. The data is released under the Open Government Data License, version 1.0 (https://data.gov.tw/license). Columns are renamed, amounts in thousands are converted to New Taiwan dollars, and dates in the Republic of China calendar are converted. The government of Taiwan and the exchanges do not support or endorse this dataset.
+topics:
+  - 台湾
+  - 台湾株
+  - 台湾企業
+  - 月次売上
+  - 売上高
+  - 半導体
+  - 上場企業
+  - 決算
+  - 企業情報
+synonyms: [月次売上高, 月營收, monthly revenue, TWSE, TPEx, Taiwan stocks]
+language: zh
+spatial_coverage: [TW]
+temporal_coverage: {start: "2026-11-01", end: null}
+licenses:
+  - id: ogdl-taiwan-1.0
+    title: 政府資料開放授權條款－第1版（Open Government Data License, version 1.0）
+    url: https://data.gov.tw/license
+    commercial_use: true
+    share_alike: false
+    attribution_required: true
+sources:
+  - id: twse-revenue
+    title: 上市公司每月營業收入彙總表
+    url: https://data.gov.tw/dataset/18420
+  - id: tpex-revenue
+    title: 上櫃公司每月營業收入彙總表
+    url: https://data.gov.tw/dataset/56510
+  - id: emerging-revenue
+    title: 興櫃公司每月營業收入彙總表
+    url: https://data.gov.tw/dataset/94025
+  - id: unlisted-revenue
+    title: 公開發行公司每月營業收入彙總表
+    url: https://data.gov.tw/dataset/94026
+  - id: twse-companies
+    title: 上市公司基本資料
+    url: https://data.gov.tw/dataset/18419
+  - id: tpex-companies
+    title: 上櫃公司基本資料
+    url: https://data.gov.tw/dataset/25036
+  - id: emerging-companies
+    title: 興櫃公司基本資料
+    url: https://data.gov.tw/dataset/28568
+  - id: unlisted-companies
+    title: 公開發行公司基本資料
+    url: https://data.gov.tw/dataset/28567
+contributors:
+  - id: sfb
+    title: 金融監督管理委員會證券期貨局（Securities and Futures Bureau, Financial Supervisory Commission）
+    url: https://www.sfb.gov.tw/
+    roles: [rightsHolder]
+update_frequency: monthly
+schemas:
+  - name: filings
+    title:
+      ja: 開示データ
+      en: Filings
+    description:
+      ja: 会社の月次売上と、会社の一覧
+      en: Monthly revenue of companies, and a list of the companies
