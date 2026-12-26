@@ -1,0 +1,150 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 会社の月次売上
+  en: Monthly revenue by company
+description:
+  ja: |-
+    台湾の公開会社が毎月公表する売上高です。1 行が 1 社の 1 か月です。2026 年 11 月分から毎月追加します。
+
+    - 会社を英語の略称や業種で探すときは、company_code で companies と結合します
+    - 金融機関や証券会社では、売上高がマイナスの月があります
+    - 後の月のファイルに載る前月と前年同月の値は、元の月の行と違うことがあります
+  en: |-
+    Revenue that public companies in Taiwan report every month. One row is one company and one month. Months are added from November 2026.
+
+    - To find a company by its English short name, join companies on company_code
+    - Banks and securities firms can have months with negative revenue
+    - The previous month and previous year figures in a later file can differ from the row of that month
+primary_key: [company_code, year, month]
+sources: [twse-revenue, tpex-revenue, emerging-revenue, unlisted-revenue]
+columns:
+  - name: company_code
+    title:
+      ja: 会社コード
+      en: Company code
+    description:
+      ja: 証券コード。台積電（TSMC）は 2330
+      en: Stock code. TSMC is 2330
+  - name: company_name
+    title:
+      ja: 会社名
+      en: Company name
+    description:
+      ja: 中国語の略称。英語の略称は companies にあります
+      en: Short name in Chinese. English short names are in companies
+    dimension: categorical
+  - name: year
+    title:
+      ja: 年
+      en: Year
+  - name: month
+    title:
+      ja: 月
+      en: Month
+  - name: period_end
+    title:
+      ja: 月の末日
+      en: Last day of the month
+    description:
+      ja: 売上が属する月の末日。公表日ではありません
+      en: Last day of the month the revenue belongs to, not the date it was reported
+  - name: market
+    title:
+      ja: 市場
+      en: Market
+    description:
+      ja: twse は証券取引所の上場、tpex は店頭市場の上場、emerging は興櫃（店頭の新興企業向け）、unlisted は株式を公開している未上場の会社
+      en: twse (Taiwan Stock Exchange), tpex (Taipei Exchange), emerging (Emerging Stock Board) or unlisted (public companies not traded on any of them)
+    dimension: categorical
+  - name: industry
+    title:
+      ja: 業種
+      en: Industry
+    description:
+      ja: 中国語。半導體業（半導体）、金融保險業 など
+      en: In Chinese, such as 半導體業 (semiconductors)
+    dimension: categorical
+  - name: revenue_twd
+    title:
+      ja: 売上高
+      en: Revenue
+    description:
+      ja: 台湾ドル。原則は連結の値で、子会社の無い会社は単体の値
+      en: New Taiwan dollars. Consolidated, or standalone for companies without subsidiaries
+  - name: previous_month_revenue_twd
+    title:
+      ja: 前月の売上高
+      en: Revenue of the previous month
+    description:
+      ja: 台湾ドル
+      en: New Taiwan dollars
+  - name: previous_year_revenue_twd
+    title:
+      ja: 前年同月の売上高
+      en: Revenue of the same month of the previous year
+    description:
+      ja: 台湾ドル
+      en: New Taiwan dollars
+  - name: month_over_month_percent
+    title:
+      ja: 前月比
+      en: Change from the previous month
+    description:
+      ja: 増減率（%）。前月の売上高が 0 のときは空
+      en: Percent. Empty when the previous month is 0
+  - name: year_over_year_percent
+    title:
+      ja: 前年同月比
+      en: Change from the same month of the previous year
+    description:
+      ja: 増減率（%）。前年同月の売上高が 0 のときは空
+      en: Percent. Empty when the same month of the previous year is 0
+  - name: cumulative_revenue_twd
+    title:
+      ja: 1 月からの累計の売上高
+      en: Year-to-date revenue
+    description:
+      ja: 台湾ドル
+      en: New Taiwan dollars
+  - name: previous_year_cumulative_revenue_twd
+    title:
+      ja: 前年の累計の売上高
+      en: Year-to-date revenue of the previous year
+    description:
+      ja: 前年の 1 月から同じ月まで。台湾ドル
+      en: January to the same month of the previous year, in New Taiwan dollars
+  - name: cumulative_year_over_year_percent
+    title:
+      ja: 累計の前年比
+      en: Year-to-date change from the previous year
+    description:
+      ja: 増減率（%）。前年の累計が 0 のときは空
+      en: Percent. Empty when the previous year-to-date figure is 0
+  - name: note
+    title:
+      ja: 備考
+      en: Note
+    description:
+      ja: 売上が増減した理由など、会社が書いた説明。中国語
+      en: Explanation written by the company, such as why revenue changed. In Chinese
+  - name: report_date
+    title:
+      ja: ファイルの作成日
+      en: File date
+    description:
+      ja: 会社ごとの公表日ではありません
+      en: Date the source file was made, not the date each company reported
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: 元のファイルを掲載しているページ
+      en: Page that lists the source file
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files

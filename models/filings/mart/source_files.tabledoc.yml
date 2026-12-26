@@ -1,0 +1,54 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 取得したファイル
+  en: Source files
+description:
+  ja: |-
+    このデータセットを作るときに取得したファイルの一覧です。1 行が 1 つのファイルです。
+
+    - ほかのテーブルの source_sha256 は、この表の sha256 に対応します
+  en: |-
+    Files downloaded to build this dataset. One row is one file.
+
+    - source_sha256 in the other tables matches sha256 in this table
+primary_key: [sha256]
+sources: [twse-revenue, tpex-revenue, emerging-revenue, unlisted-revenue, twse-companies, tpex-companies, emerging-companies, unlisted-companies]
+columns:
+  - name: source_url
+    title:
+      ja: 取得した URL
+      en: Download URL
+    description:
+      ja: 同じ URL の中身が、新しいファイルで上書きされます
+      en: The file at the same URL is overwritten by newer ones
+  - name: page_url
+    title:
+      ja: 掲載ページの URL
+      en: Page URL
+    description:
+      ja: 台湾政府のオープンデータのサイトのページ
+      en: Page on the open data site of the Taiwan government
+  - name: sha256
+    title:
+      ja: SHA-256
+      en: SHA-256
+  - name: asset_sha256
+    title:
+      ja: 保存したファイル
+      en: Stored file
+    description:
+      ja: 月次売上の元のファイル。会社の一覧のファイルは保存していないので空
+      en: Original file of monthly revenue. Empty for the company lists, which are not stored
+    asset: true
+  - name: bytes
+    title:
+      ja: バイト数
+      en: Size in bytes
+  - name: media_type
+    title:
+      ja: メディアタイプ
+      en: Media type
+  - name: retrieved_at
+    title:
+      ja: 取得日時
+      en: Retrieved at

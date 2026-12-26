@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: source
+    database: tw_filings
+    schema: _source
+    tables:
+      - name: monthly_revenues
+      - name: companies
+      - name: _source_files
