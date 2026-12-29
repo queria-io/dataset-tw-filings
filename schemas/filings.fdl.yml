@@ -1,0 +1,8 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: filings
+title:
+  ja: 開示データ
+  en: Filings
+description:
+  ja: 会社の月次売上と、会社の一覧
+  en: Monthly revenue of companies, and a list of the companies
